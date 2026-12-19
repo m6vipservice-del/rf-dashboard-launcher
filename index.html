@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RF Dashboard</title><meta name="description" content="ทางเข้า RF Dashboard สำหรับผู้บริหาร">
+<meta name="theme-color" content="#173d82"><meta name="apple-mobile-web-app-title" content="RF Dashboard"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/png" sizes="192x192" href="./RF_Dashboard_192.png"><link rel="apple-touch-icon" sizes="180x180" href="./RF_Dashboard_180.png"><link rel="manifest" href="./manifest.webmanifest">
+<style>*{box-sizing:border-box}body{margin:0;min-height:100svh;font:18px/1.6 Arial,Tahoma,sans-serif;background:linear-gradient(150deg,#eaf1ff,#f8fbff);color:#18345e;display:grid;place-items:center;padding:24px}.box{width:min(100%,520px);background:#fff;border-radius:24px;padding:32px 24px;text-align:center;box-shadow:0 12px 45px #173d8220}.logo{width:136px;height:136px;border-radius:28px;object-fit:contain}h1{font-size:32px;margin:10px 0}p{margin:8px 0 18px}.btn{display:block;background:#173d82;color:#fff;text-decoration:none;border:0;border-radius:14px;padding:16px;font-size:20px;font-weight:700;min-height:58px}.note{margin-top:24px;text-align:left;background:#f0f5ff;border-radius:12px;padding:15px;font-size:16px}.note strong{display:block}ol{padding-left:24px;margin:8px 0}li{margin-bottom:7px}.small{font-size:14px;color:#566987}a:focus-visible{outline:3px solid orange;outline-offset:3px}</style></head>
+<body><main class="box"><img class="logo" src="./RF_Dashboard_192.png" alt="โลโก้ RF Dashboard"><h1>RF Dashboard</h1><p>ระบบสรุปยอดจองสินค้า RF สำหรับผู้บริหาร</p>
+<a id="openApp" class="btn" href="https://script.google.com/macros/s/AKfycbwuNeveDg-QUG3_-vqgw4kaxHffu1oMiv5_jlEnR7BhUJulH0dwGi1UPAp5ag5lL-zoUA/exec">เปิด Dashboard</a>
+<div class="note"><strong>ติดตั้งไอคอนบนหน้าจอหลัก</strong><ol><li><b>iPhone:</b> เปิดหน้านี้ด้วย Safari → แชร์ → เพิ่มไปยังหน้าจอโฮม</li><li><b>Android:</b> เปิดหน้านี้ด้วย Chrome → เมนู ⋮ → เพิ่มไปยังหน้าจอหลัก / ติดตั้งแอป</li></ol></div>
+<p class="small" id="status">เมื่อเปิดจากไอคอน ระบบจะพาไปยัง Dashboard หากเบราว์เซอร์รองรับ</p></main>
+<script>
+(function(){
+  const target=document.getElementById('openApp').href;
+  const installed=window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true;
+  const launch=new URLSearchParams(location.search).get('launch')==='1';
+  if(installed||launch){document.getElementById('status').textContent='กำลังเปิด RF Dashboard...';window.setTimeout(()=>location.replace(target),250);}
+})();
+</script></body></html>
